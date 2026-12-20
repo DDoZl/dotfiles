@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <!-- Fondo negro base (The Grid) -->
+  <rect width="1200" height="675" fill="#050505"/>
+  <!-- Líneas de cuadrícula en perspectiva (fuga) -->
+  <g stroke="#00FFFF" stroke-width="2" opacity="0.3">
+    <!-- Líneas horizontales -->
+    <line x1="0" y1="337" x2="1200" y2="337"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="0" y1="580" x2="1200" y2="580"/>
+    <!-- Líneas de fuga hacia el horizonte -->
+    <line x1="600" y1="337" x2="100" y2="675"/>
+    <line x1="600" y1="337" x2="300" y2="675"/>
+    <line x1="600" y1="337" x2="600" y2="675"/>
+    <line x1="600" y1="337" x2="900" y2="675"/>
+    <line x1="600" y1="337" x2="1100" y2="675"/>
+  </g>
+  <!-- Resplandor del horizonte -->
+  <line x1="0" y1="337" x2="1200" y2="337" stroke="#00FFFF" stroke-width="4" opacity="0.8"/>
+</svg>

@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Tron Legacy
+Description=Tema estilo Tron Legacy enfocado en UX nativo
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=tron-legacy
+Theme-API=2.0
+ConfigFile=theme.conf
