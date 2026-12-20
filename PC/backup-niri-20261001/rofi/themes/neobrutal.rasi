@@ -1,0 +1,189 @@
+* {
+    background:                 #0f0f17;
+    background-color:           transparent;
+    foreground:                 #e8e8e8;
+    normal-background:          #0f0f17;
+    normal-foreground:          #e8e8e8;
+    alternate-normal-background:#1a1a2e;
+    alternate-normal-foreground:#e8e8e8;
+    selected-normal-background: #ffcc00;
+    selected-normal-foreground: #000000;
+
+    urgent-background:          #2a0f17;
+    urgent-foreground:          #ff3355;
+    selected-urgent-background: #ff3355;
+    selected-urgent-foreground: #ffffff;
+
+    active-background:          #1a1a2e;
+    active-foreground:          #00ccff;
+    selected-active-background: #4466ff;
+    selected-active-foreground: #ffffff;
+
+    border-color:               #000000;
+    alternate-urgent-background:#2a0f17;
+    alternate-urgent-foreground:#ff3355;
+    alternate-active-background: #1a1a2e;
+    alternate-active-foreground: #00ccff;
+    spacing:                    4;
+}
+
+window {
+    background-color:           #0f0f17;
+    border:                     3;
+    border-color:               #000000;
+    border-radius:              12;
+    padding:                    12;
+    location:                   center;
+    anchor:                     center;
+}
+
+mainbox {
+    border:                     0;
+    padding:                    0;
+}
+
+inputbar {
+    spacing:                    8;
+    padding:                    10;
+    background-color:           #1a1a2e;
+    border:                     2;
+    border-color:               #000000;
+    border-radius:              8;
+    text-color:                 @foreground;
+    children:                   [prompt,textbox-prompt-colon,entry,case-indicator];
+}
+
+textbox-prompt-colon {
+    str:                        ":";
+    text-color:                 #ff3355;
+    margin:                     0 4 0 0;
+}
+
+prompt {
+    text-color:                 #ffcc00;
+}
+
+entry {
+    text-color:                 @foreground;
+}
+
+case-indicator {
+    text-color:                 #888888;
+}
+
+listview {
+    spacing:                    4;
+    padding:                    8 0 0 0;
+    border:                     2;
+    border-color:               #000000;
+    border-radius:              8;
+    scrollbar:                  true;
+    lines:                      8;
+}
+
+element {
+    padding:                    10;
+    border-radius:              8;
+    border:                     0;
+}
+
+element-text {
+    background-color:           inherit;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+}
+
+element-icon {
+    size:                       24;
+}
+
+element.normal.normal {
+    background-color:           @normal-background;
+    text-color:                 @normal-foreground;
+}
+
+element.normal.urgent {
+    background-color:           @urgent-background;
+    text-color:                 @urgent-foreground;
+}
+
+element.normal.active {
+    background-color:           @active-background;
+    text-color:                 @active-foreground;
+}
+
+element.selected.normal {
+    background-color:           @selected-normal-background;
+    text-color:                 @selected-normal-foreground;
+    border:                     2;
+    border-color:               #000000;
+}
+
+element.selected.urgent {
+    background-color:           @selected-urgent-background;
+    text-color:                 @selected-urgent-foreground;
+    border:                     2;
+    border-color:               #000000;
+}
+
+element.selected.active {
+    background-color:           @selected-active-background;
+    text-color:                 @selected-active-foreground;
+    border:                     2;
+    border-color:               #000000;
+}
+
+element.alternate.normal {
+    background-color:           @alternate-normal-background;
+    text-color:                 @alternate-normal-foreground;
+}
+
+element.alternate.urgent {
+    background-color:           @alternate-urgent-background;
+    text-color:                 @alternate-urgent-foreground;
+}
+
+element.alternate.active {
+    background-color:           @alternate-active-background;
+    text-color:                 @alternate-active-foreground;
+}
+
+scrollbar {
+    width:                      4;
+    handle-width:               8;
+    handle-color:               #ff3355;
+    border-radius:              4;
+    padding:                    0;
+}
+
+mode-switcher {
+    spacing:                    4;
+    padding:                    8 0 0 0;
+    border:                     2;
+    border-color:               #000000;
+    border-radius:              8;
+}
+
+button {
+    padding:                    8;
+    border-radius:              8;
+    border:                     2;
+    border-color:               #000000;
+}
+
+button.selected {
+    background-color:           #ffcc00;
+    text-color:                 #000000;
+}
+
+message {
+    border:                     2;
+    border-color:               #000000;
+    border-radius:              8;
+    padding:                    8;
+    text-color:                 @foreground;
+}
+
+textbox {
+    text-color:                 @foreground;
+}

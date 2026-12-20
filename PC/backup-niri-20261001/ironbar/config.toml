@@ -1,0 +1,68 @@
+# ironbar — barra de la sesión niri (Tron Legacy · oscuro azulado)
+# Paleta: bg #0B1120 · surface #16233A · button #282D3B · cian #00FFFF · activo #FF9900
+# Docs: https://ironb.ar | Esquema: ironbar --print-schema
+
+position = "top"
+height = 36
+anchor_to_edges = true
+exclusive_zone = true
+
+[margin]
+top = 2
+left = 4
+right = 4
+
+# ---------- IZQUIERDA: workspaces + bandeja de apps ----------
+
+[[start]]
+type = "workspaces"
+sort = "label"
+
+[[start]]
+type = "launcher"
+favorites = ["discord", "steam", "obsidian", "codium"]
+icon_size = 20
+show_names = false
+# Iconos con ruta absoluta: resolución determinista, nunca muestra el fallback
+icon_overrides = {
+    "discord"  = "/usr/share/icons/hicolor/256x256/apps/discord.png",
+    "steam"    = "/usr/share/icons/hicolor/256x256/apps/steam.png",
+    "obsidian" = "/usr/share/icons/hicolor/512x512/apps/obsidian.png",
+    "codium"   = "/usr/share/icons/hicolor/scalable/apps/vscodium.svg",
+}
+
+# ---------- CENTRO: reloj 24h ----------
+
+[[center]]
+type = "clock"
+format = "%H:%M"
+locale = "es_CL.UTF-8"
+show_week_numbers = true
+
+# ---------- DERECHA: red + volumen + batería ----------
+
+[[end]]
+type = "network_manager"
+icon_size = 18
+types_blacklist = ["loopback", "bridge"]
+on_click_left = "alacritty -e nmtui"
+tooltip = "Red — clic para nmtui"
+
+[[end]]
+type = "volume"
+format = "{icon} {percentage}%"
+mute_format = "{icon} MUTE"
+tooltip = "Volumen — clic para ajustar"
+
+[[end]]
+type = "battery"
+format = "{percentage}%"
+icon_size = 20
+tooltip = "Batería"
+
+[end.profiles.warning]
+when = { percent = 20, charging = false }
+
+[end.profiles.critical]
+when = { percent = 15, charging = false }
+format = "⚠ {percentage}%"

@@ -1,0 +1,57 @@
+[general]
+font = "JetBrains Mono"
+width = 360
+height = 100
+anchor = "top-right"
+offset = [20, 20]
+gap = 5
+limit = 5
+sorting = "time"
+
+[display]
+theme = "tron"
+padding = 12
+markup = true
+
+[display.border]
+size = 2
+radius = 0
+
+[display.image]
+max_size = 48
+rounding = 4
+margin = 4
+
+[display.summary]
+font_size = 13
+style = "bold"
+wrap = true
+alignment = "left"
+
+[display.body]
+font_size = 11
+style = "regular"
+wrap = true
+alignment = "left"
+
+[display.timeout]
+default = 5000
+critical = 0
+
+[[theme]]
+name = "tron"
+
+[theme.normal]
+foreground = "#00FFFF"
+background = "#0A0A0A"
+border = "#00FFFF"
+
+[theme.low]
+foreground = "#b8e6e6"
+background = "#0A0A0A"
+border = "#4a4a4a"
+
+[theme.critical]
+foreground = "#FF9900"
+background = "#1a0a00"
+border = "#FF9900"

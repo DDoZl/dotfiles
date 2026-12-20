@@ -1,0 +1,175 @@
+* {
+    background:                 #0a0a0c;
+    background-color:           transparent;
+    foreground:                 #cccccc;
+    normal-background:          #0a0a0c;
+    normal-foreground:          #cccccc;
+    alternate-normal-background:#141418;
+    alternate-normal-foreground:#cccccc;
+    selected-normal-background: #bd1e1e;
+    selected-normal-foreground: #f5d742;
+
+    urgent-background:          #330000;
+    urgent-foreground:          #ff6666;
+    selected-urgent-background: #bd1e1e;
+    selected-urgent-foreground: #ffffff;
+
+    active-background:          #1a1a1e;
+    active-foreground:          #f5d742;
+    selected-active-background: #bd1e1e;
+    selected-active-foreground: #f5d742;
+
+    bordercolor:                #bd1e1e;
+    separatorcolor:             #1a1a1e;
+    border-color:               #bd1e1e;
+    alternate-urgent-background:#330000;
+    alternate-urgent-foreground:#ff6666;
+    alternate-active-background: #1a1a1e;
+    alternate-active-foreground: #f5d742;
+    spacing:                    4;
+}
+
+window {
+    background-color:           #0a0a0c;
+    border:                     2;
+    border-color:               #bd1e1e;
+    border-radius:              6;
+    padding:                    8;
+}
+
+mainbox {
+    border:                     0;
+    padding:                    0;
+}
+
+inputbar {
+    spacing:                    8;
+    padding:                    8;
+    background-color:           #1a1a1e;
+    border-radius:              4;
+    text-color:                 @foreground;
+    children:                   [prompt,textbox-prompt-colon,entry,case-indicator];
+}
+
+textbox-prompt-colon {
+    str:                        ":";
+    text-color:                 #bd1e1e;
+    margin:                     0 4px 0 0;
+}
+
+prompt {
+    text-color:                 #f5d742;
+}
+
+entry {
+    text-color:                 @foreground;
+}
+
+case-indicator {
+    text-color:                 #888888;
+}
+
+listview {
+    spacing:                    2;
+    padding:                    4 0 0 0;
+    border:                     1px dash 0 0;
+    border-color:               #1a1a1e;
+    scrollbar:                  true;
+    fixed-height:               true;
+}
+
+element {
+    padding:                    8px;
+    border-radius:              4;
+}
+
+element-text {
+    background-color:           inherit;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+}
+
+element-icon {
+    size:                       24px;
+}
+
+element.normal.normal {
+    background-color:           @normal-background;
+    text-color:                 @normal-foreground;
+}
+
+element.normal.urgent {
+    background-color:           @urgent-background;
+    text-color:                 @urgent-foreground;
+}
+
+element.normal.active {
+    background-color:           @active-background;
+    text-color:                 @active-foreground;
+}
+
+element.selected.normal {
+    background-color:           @selected-normal-background;
+    text-color:                 @selected-normal-foreground;
+}
+
+element.selected.urgent {
+    background-color:           @selected-urgent-background;
+    text-color:                 @selected-urgent-foreground;
+}
+
+element.selected.active {
+    background-color:           @selected-active-background;
+    text-color:                 @selected-active-foreground;
+}
+
+element.alternate.normal {
+    background-color:           @alternate-normal-background;
+    text-color:                 @alternate-normal-foreground;
+}
+
+element.alternate.urgent {
+    background-color:           @alternate-urgent-background;
+    text-color:                 @alternate-urgent-foreground;
+}
+
+element.alternate.active {
+    background-color:           @alternate-active-background;
+    text-color:                 @alternate-active-foreground;
+}
+
+scrollbar {
+    width:                      4px;
+    handle-width:               6px;
+    handle-color:               #bd1e1e;
+    border-radius:              2;
+    padding:                    0;
+}
+
+mode-switcher {
+    spacing:                    4;
+    padding:                    4 0 0 0;
+    border:                     1px dash 0 0;
+    border-color:               #1a1a1e;
+}
+
+button {
+    padding:                    6px;
+    border-radius:              4;
+}
+
+button.selected {
+    background-color:           #bd1e1e;
+    text-color:                 #f5d742;
+}
+
+message {
+    border:                     1px dash 0 0;
+    border-color:               #1a1a1e;
+    padding:                    4px;
+    text-color:                 @foreground;
+}
+
+textbox {
+    text-color:                 @foreground;
+}

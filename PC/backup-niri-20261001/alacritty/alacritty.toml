@@ -1,0 +1,57 @@
+[env]
+TERM = "xterm-256color"
+
+[font]
+size = 13.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+[window]
+opacity = 1.0
+decorations = "None"
+padding = { x = 6, y = 4 }
+
+[scrolling]
+history = 10000
+
+[colors.primary]
+background = "#000000"
+foreground = "#e8e8e8"
+
+[colors.selection]
+text = "#0f0f17"
+background = "#4466ff"
+
+[colors.cursor]
+text = "#0f0f17"
+cursor = "#ffcc00"
+
+[colors.normal]
+black   = "#1a1a2e"
+red     = "#ff3355"
+green   = "#00dd66"
+yellow  = "#ffcc00"
+blue    = "#4466ff"
+magenta = "#ff3355"
+cyan    = "#00ccff"
+white   = "#e8e8e8"
+
+[colors.bright]
+black   = "#252540"
+red     = "#ff6688"
+green   = "#33ee99"
+yellow  = "#ffdd44"
+blue    = "#6688ff"
+magenta = "#ff6688"
+cyan    = "#33ddff"
+white   = "#ffffff"

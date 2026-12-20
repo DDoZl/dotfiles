@@ -1,0 +1,331 @@
+/* ============================================================
+ * ironbar — style.css (Tron Legacy · oscuro azulado)
+ * Armonía: superficies sólidas diferenciadas, contraste alto.
+ * Cian = información · Naranja = acción/estado activo.
+ * GTK4.
+ * ============================================================ */
+
+@define-color bg        #0B1120;
+@define-color surface   #16233A;
+@define-color button    #282D3B;
+@define-color border    #2A3B55;
+@define-color text      #8FF0FF;
+@define-color text-dim  #8AA0C0;
+@define-color cyan      #00FFFF;
+@define-color cyan-dim  #008C8C;
+@define-color orange    #FF9900;
+@define-color on-orange #0B1120;
+@define-color red       #FF3355;
+
+* {
+    font-family: "JetBrains Mono", "Noto Sans Mono";
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ── Barra ── */
+
+/* Un solo marco: la ventana no pinta borde, solo #bar (evita doble capa) */
+window {
+    background-color: @bg;
+    border: none;
+}
+
+#bar {
+    background-color: @bg;
+    border: 1px solid @border;
+    border-radius: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Los contenedores internos nunca pintan borde ni sombra */
+#bar #start,
+#bar #center,
+#bar #end,
+.container {
+    border: none;
+    box-shadow: none;
+}
+
+/* ── Regla única de items: misma altura y margen → baselines alineados ── */
+
+.workspaces .item,
+.launcher .item,
+.clock,
+.volume,
+.network_manager,
+.battery {
+    min-height: 24px;
+    margin: 6px 3px;
+    padding: 0 10px;
+    background-color: @button;
+    border: 1px solid @border;
+    border-radius: 8px;
+    color: @text;
+}
+
+/* Hover genérico: naranja sutil (interactivo) */
+.workspaces .item:hover,
+.launcher .item:hover,
+.volume:hover,
+.network_manager:hover,
+.battery:hover {
+    background-color: alpha(@orange, 0.12);
+    border-color: @cyan-dim;
+    color: @orange;
+}
+
+/* ── Workspaces (niri) ── */
+
+.workspaces .item {
+    min-width: 28px;
+    padding: 0 8px;
+}
+
+.workspaces .item.focused {
+    background-color: @orange;
+    border-color: @orange;
+    color: @on-orange;
+    font-weight: 700;
+}
+
+.workspaces .item.urgent {
+    background-color: alpha(@cyan, 0.15);
+    border-color: @cyan;
+    color: @cyan;
+    font-weight: 700;
+}
+
+/* ── Launcher (bandeja de apps) ── */
+
+.launcher .item {
+    padding: 0 8px;
+}
+
+/* App abierta: indicador cian */
+.launcher .item.open {
+    border-color: alpha(@cyan, 0.6);
+    background-color: alpha(@cyan, 0.08);
+}
+
+/* Los iconos de apps no pintan fondo propio */
+.launcher .item image {
+    background: none;
+    color: @text;
+}
+
+/* App enfocada: naranja */
+.launcher .item.focused {
+    background-color: @orange;
+    border-color: @orange;
+}
+
+.launcher .item.urgent {
+    background-color: alpha(@cyan, 0.15);
+    border-color: @cyan;
+}
+
+/* Popup de ventanas del launcher */
+.popup-launcher .popup-item {
+    background-color: @surface;
+    color: @text;
+    border-radius: 6px;
+    margin: 2px 4px;
+}
+
+.popup-launcher .popup-item:hover {
+    background-color: alpha(@orange, 0.15);
+    color: @orange;
+}
+
+/* ── Reloj ── */
+
+.clock {
+    padding: 0 16px;
+    color: @cyan;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* ── Batería ── */
+
+.battery.warning {
+    color: @orange;
+    border-color: alpha(@orange, 0.6);
+    background-color: alpha(@orange, 0.10);
+}
+
+.battery.critical {
+    color: @red;
+    border-color: @red;
+    background-color: alpha(@red, 0.10);
+    font-weight: 700;
+}
+
+/* ── Popups ── */
+
+/* Un solo borde por popup: solo el popover nativo lo lleva */
+popover {
+    background-color: @bg;
+    border: 1px solid alpha(@cyan, 0.4);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.popup-clock,
+.popup-volume,
+.popup-network_manager,
+.popup-workspaces,
+.popup-launcher {
+    background-color: @bg;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+/* Defaults internos de popups: nada sin declarar se ve blanco */
+popover * {
+    background-color: transparent;
+    color: @text;
+}
+
+popover label {
+    color: @text;
+}
+
+/* ── Calendario del reloj (GtkCalendar con clase .calendar) ── */
+
+.popup-clock calendar {
+    background-color: @surface;
+    color: @text;
+    border: none;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.popup-clock calendar .header,
+.popup-clock calendar .week-number,
+.popup-clock calendar .weekday,
+.popup-clock calendar .day,
+.popup-clock calendar button {
+    background-color: transparent;
+    color: @text;
+}
+
+.popup-clock calendar .day:hover,
+.popup-clock calendar button:hover {
+    background-color: alpha(@cyan, 0.15);
+    color: @cyan;
+}
+
+.popup-clock .today,
+.popup-clock calendar .today {
+    color: @orange;
+    font-weight: 700;
+}
+
+/* Reloj grande del popup */
+.popup-clock .calendar-clock {
+    color: @cyan;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+}
+
+/* ── Popup de volumen ── */
+
+.popup-volume .slider {
+    color: @text;
+}
+
+.popup-volume .slider trough {
+    background-color: @surface;
+    border: 1px solid @border;
+    border-radius: 4px;
+    min-height: 6px;
+}
+
+.popup-volume .slider trough fill {
+    background-color: @cyan;
+    border-radius: 4px;
+}
+
+.popup-volume .slider slider {
+    background-color: @orange;
+    border: 1px solid @orange;
+    border-radius: 50%;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+/* Selector de dispositivo (GtkDropDown) y botón mute */
+.popup-volume .device-selector,
+.popup-volume .btn-mute {
+    background-color: @button;
+    border: 1px solid @border;
+    border-radius: 6px;
+    color: @text;
+    padding: 2px 8px;
+}
+
+.popup-volume .btn-mute:checked {
+    background-color: alpha(@red, 0.15);
+    border-color: @red;
+    color: @red;
+}
+
+/* Lista desplegable del dropdown (popover interno de GTK) */
+popover list {
+    background-color: @surface;
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+
+popover list row {
+    background-color: transparent;
+    color: @text;
+}
+
+popover list row:hover {
+    background-color: alpha(@orange, 0.15);
+    color: @orange;
+}
+
+/* Títulos de apps del popup de volumen */
+.popup-volume .title,
+.popup-volume .sink,
+.popup-volume .source {
+    color: @text;
+}
+
+/* ── Defaults: ningún widget sin estilo debe verse blanco ── */
+
+window {
+    background-color: @bg;
+}
+
+window * {
+    background-color: transparent;
+    color: @text;
+}
+
+box,
+grid,
+stack,
+headerbar,
+menubar,
+button,
+image,
+label {
+    background-color: transparent;
+}
+
+/* Un solo borde por widget: quitar bordes nativos no declarados
+   (Adwaita pinta borde en botones y contenedores que se suma al declarado) */
+button,
+toggle-button,
+.widget-container,
+.widget {
+    border: none;
+    box-shadow: none;
+}

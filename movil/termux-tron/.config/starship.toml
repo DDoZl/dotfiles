@@ -1,0 +1,43 @@
+# Tron Legacy — Starship 1 línea, phone-minimal
+# Gris base + cyan neón + naranja git. Sin cloud/batería para no ensuciar.
+format = "$directory$git_branch$git_status$nodejs$python$cmd_duration$character"
+
+[directory]
+truncation_length = 2
+truncate_to_repo = true
+style = "bold #00E5FF"
+
+[git_branch]
+format = " [$symbol$branch]($style)"
+symbol = "◈ "
+style = "bold #FF6A00"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style)) "
+style = "bold #FFB300"
+modified = "●"
+staged = "✚"
+untracked = "…"
+deleted = "✖"
+
+[nodejs]
+format = "[$symbol$version]($style) "
+symbol = "⬢ "
+style = "dimmed #7DF9FF"
+disabled = false
+
+[python]
+format = "[$symbol$version]($style) "
+symbol = "🐍 "
+style = "dimmed #7DF9FF"
+disabled = false
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "dimmed #5A6A7A"
+
+[character]
+success_symbol = "[❯](bold #00E5FF)"
+error_symbol = "[❯](bold #FF2E63)"
+vimcmd_symbol = "[❮](bold #00E5FF)"
